@@ -11,7 +11,7 @@
 #include "rz_io_plugins.h"
 
 static bool __check(RzIO *io, const char *pathname, bool many) {
-	return (!strncmp(pathname, "http://", 7));
+	return (!strncmp(pathname, "http://", 7) || !strncmp(pathname, "https://", 8));
 }
 
 static RzIODesc *__open(RzIO *io, const char *pathname, int rw, int mode) {
@@ -36,7 +36,7 @@ static RzIODesc *__open(RzIO *io, const char *pathname, int rw, int mode) {
 RzIOPlugin rz_io_plugin_http = {
 	.name = "http",
 	.desc = "Make http get requests",
-	.uris = "http://",
+	.uris = "http://,https://",
 	.license = "LGPL3",
 	.open = __open,
 	.close = io_memory_close,
